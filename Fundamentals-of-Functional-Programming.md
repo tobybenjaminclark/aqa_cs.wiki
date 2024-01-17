@@ -9,16 +9,25 @@ When evaluating a function to determine it's output, you substitute `x` for the 
 In the context of **Functional Programming**, functions are akin to these mathematical functions. These functions can be seen as `pure` as the result is solely determined by the inputs, rather than an internal or external state.
 
 ## What is Internal State?
-Internal state refers to the data held within a program during its execution. In Functional Programming, limiting or eliminating internal state is encouraged to enhance clarity and predictability. Imagine a bank account represented as an immutable object – once the account balance is set, it remains unchanged throughout the program's execution.
+Internal state refers to the data held within a program during its execution. In Functional Programming, limiting or eliminating internal state is encouraged to enhance clarity and predictability. In essence **a function output should solely be determined by it's inputs** for that function to be `pure` i.e. given the same set of input parameters, a pure function will always produce the same output.
 
+The following code is an example of 
 ```python3
-account_balance = 1000
+account_balance: int = 1000
 
-def impure_deduct_amount(amount):
+# Unpure (as has reference to global variable account_balance)
+def deduct_amount(amount: int) -> int:
     global account_balance
-    account_balance -= amount
+    account_balance = account_balance - amount
     return account_balance
 ```
+
+```python3
+# Pure (output solely determined on input)
+def deduct_amount(account_balance: int, amount: int) -> int:
+    return (account_balance - amount)
+```
+
 
 ## What is data mutability?
 Data mutability involves the ability of data structures to be altered after their creation. In Functional Programming, immutability is favored. Consider a list of numbers; instead of modifying the list directly, a new list is created with the desired changes, preserving the original list unchanged.
