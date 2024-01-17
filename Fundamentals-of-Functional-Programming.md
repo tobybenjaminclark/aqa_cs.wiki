@@ -37,11 +37,13 @@ Data mutability involves the ability of data structures to be altered after thei
 
 # Functional Programming Concepts
 
-## Concept of Functions as First-class Objects
+## Concept of Functions as First-class Objects & Higher Order Functions
 In the Functional Programming Paradigm, functions are considered **first-class objects**. This means that in addition to being able to calculate output from a set of inputs. In addition to this, they can also be:
 * Assigned to Variables
 * Passed as Arguments
 * Returned from Functions
+
+From this concept, a higher order function is a function that takes one or more functions as arguments, or returns a function as its result.
 
 For example, if we can declare a function `doubleNumber` that takes an argument `x`, which is an `Int` and returns `x * 2`, which is also an `Int`. Calling `doubleNumber 5` would return `10`, as `x` is substituted for the input of `5` and then multiplied by the constant `2`.
 
@@ -50,9 +52,12 @@ For example, if we can declare a function `doubleNumber` that takes an argument 
 doubleNumber :: Int -> Int
 doubleNumber x = x * 2
 ```
-To demonstrate the idea of functions as first-class objects, we can declare another function `applyFunction`. This function takes two inputs:
+
+To demonstrate the idea of functions as first-class objects, we can declare a **higher order function** `applyFunction`. This function takes another function, and an argument to that function as inputs, applies the given function (`f`) to the given argument (`x`) and returns the result. The inputs are defined as following:
 * `f` which is a function that takes an `Int` as input, and outputs an `Int`.
 * `x` which is an Int
+
+When we call `applyFunction doubleNumber 5`, the function `applyFunction` is passed as `f`, and the Integer `5` is passed as `x`. The function then applies `f` to `x`, or in this case `doubleNumber` to `5` and returns the result (`10`).
 
 ```haskell
 -- Declaring a function to apply a function `f` to an argument `x`
@@ -60,18 +65,11 @@ applyFunction :: (Int -> Int) -> Int -> Int
 applyFunction f x = f x
 ```
 
-```
-applyFunction doubleNumber 5
-10
-```
-
-When we call `applyFunction` with `doubleNumber` as `f` and `5` as `x`. This gets evaluated as follows
+This is useful in making code less repetitive and more modular - attributes that are valued in the Functional Paradigm. One specific example of this, is the inbuilt `map` function. This higher-order function takes a function, and a list - it applies the function to all elements in the list, and returns the resulting list. This is explained more under Lists, however an example is given below.
 
 ```haskell
-applyFunction f x                  -- At a base, applyFunction takes `f` and `x` as parameters.
-applyFunction doubleNumber 5       -- These get substituted for `doubleNumber` and `5` respectively.
-applyFunction 5 * 2                -- `doubleNumber 5` gets evaluated to `5 * 2`
-applyFunction 10                   -- This then gets evaluated down to 10, which is returned.
+map doubleNumber [1, 2, 3]
+[2, 4, 6]
 ```
 
 ## Function Application
