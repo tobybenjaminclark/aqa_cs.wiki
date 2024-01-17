@@ -31,11 +31,43 @@ def deduct_amount(account_balance: int, amount: int) -> int:
     return (account_balance - amount)
 ```
 
+## Domain & Co-Domain Principles
+The domain represents a collection of input values selected for the function, whereas the co-domain is a collection of potential output values chosen for the function. A function serves as a mapping from a set of inputs, referred to as the domain, to a set of potential outputs, identified as the co-domain. The following is a [Haskell](https://www.haskell.org/) function to demonstrate this.
+
+```haskell
+square :: Int -> Int
+square x = x * x
+```
+
+1. **Domain:** The domain of the function `square` is the set of all integers (`Int` in Haskell). Any integer can be an input to this function.
+2. **Co-domain:** The co-domain is also the set of all integers (`Int` in Haskell). This represents all possible values that the function could output.
+3. **Mapping:** The function `square` maps each integer from its domain to its square in the co-domain. For instance, if the input is `2`, the output is `4`; if the input is `-3`, the output is `9`, and so on.
+
+
 
 ## What is data mutability?
 Data mutability involves the ability of data structures to be altered after their creation. In Functional Programming, immutability is favored. Consider a list of numbers; instead of modifying the list directly, a new list is created with the desired changes, preserving the original list unchanged.
 
 # Functional Programming Concepts
+
+## Composition of Functions
+
+### Function Declaration
+`'Function Name' 'Inputs' = 'Output'`
+
+### Type Signature
+The Type Signature appears directly above the function declaration..
+
+```
+'Function Name' :: 'Type Signature'
+'Function Name' 'Inputs' = 'Output'
+```
+
+```haskell
+squareNumber x = x * x
+```
+
+## Writing Functional Programs
 
 ## Concept of Functions as First-class Objects & Higher Order Functions
 In the Functional Programming Paradigm, functions are considered **first-class objects**. This means that in addition to being able to calculate output from a set of inputs. In addition to this, they can also be:
@@ -77,10 +109,6 @@ map doubleNumber [1, 2, 3]
 ## Function Application
 
 ## Partial Function Application
-
-## Composition of Functions
-
-## Writing Functional Programs
 
 ## Lists in Functional Programming
 
