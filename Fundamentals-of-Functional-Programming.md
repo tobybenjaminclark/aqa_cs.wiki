@@ -11,6 +11,15 @@ In the context of **Functional Programming**, functions are akin to these mathem
 ## What is Internal State?
 Internal state refers to the data held within a program during its execution. In Functional Programming, limiting or eliminating internal state is encouraged to enhance clarity and predictability. Imagine a bank account represented as an immutable object – once the account balance is set, it remains unchanged throughout the program's execution.
 
+```python3
+account_balance = 1000
+
+def impure_deduct_amount(amount):
+    global account_balance
+    account_balance -= amount
+    return account_balance
+```
+
 ## What is data mutability?
 Data mutability involves the ability of data structures to be altered after their creation. In Functional Programming, immutability is favored. Consider a list of numbers; instead of modifying the list directly, a new list is created with the desired changes, preserving the original list unchanged.
 
