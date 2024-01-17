@@ -48,25 +48,25 @@ square x = x * x
 ## What is data mutability?
 Data mutability involves the ability of data structures to be altered after their creation. In Functional Programming, immutability is favored. Consider a list of numbers; instead of modifying the list directly, a new list is created with the desired changes, preserving the original list unchanged.
 
-# Writing Basic Functional Programs
+# Writing Basic [Haskell](https://www.haskell.org/) Functions
 
 ## Composition of Functions in [Haskell](https://www.haskell.org/)
 
 ### Function Declaration
-A function declaration consists of the function name, its inputs (parameters), and the expression that calculates the output. The general form is:
+A basic [Haskell](https://www.haskell.org/) function declaration consists of the function name, its inputs (parameters), and the expression that calculates the output. Haskell supports more complex ways of declaring functions, including `let` & `do` syntax, however these are out of scope for this. If you're interested, more information can be found on the [Haskell Website](https://www.haskell.org/). An example of a function to square a number `x` can be seen below.
 
 ```haskell
 squareNumber x = x * x
 ```
 
-Here, `squareNumber` is the function name, `x` is the input parameter, and the output is calculated by multiplying x with itself (`x * x`)
+Here, `squareNumber` is the function name, `x` is the input parameter, and the output is calculated by multiplying x with itself (`x * x`). To test the function, `squareNumber 5` can be called, and should return `25`.
 
 ### Type Signature
-The Type Signature appears directly above the function declaration..
+The type signature of a function explicitly declares the types of its inputs and output. This is required since [Haskell](https://www.haskell.org/) is a **statically-typed language** meaning types of variables should be explicitly provided, and known at compile-time. It appears directly above the function, an example can be seen below.
 
-```
-'Function Name' :: 'Type Signature'
-'Function Name' 'Inputs' = 'Output'
+```haskell
+squareNumber :: Int -> Int      -- Type Signature
+squareNumber x = x * x          -- Function Declaration
 ```
 
 # Functional Programming Concepts
@@ -136,52 +136,48 @@ map doubleNumber [1, 2, 3]
 
 > In [Python](https://www.python.org/downloads/), functions are also considered **first class objects**. The idea of passing functions as arguments in Python can be explained more in the Introduction to Python section. In extension to this, Python also promotes the functional style, by supporting the `map`, `foldl` and `reduce` functions.
 
-## Lists in Functional Programming
+# Lists in Functional Programming
+Lists are defined recursively in Haskell.
 
-## Lists & Linked Lists
+## The Cons Operator `:`
+The cons operator : is used to construct a list by adding (prepending) an element to the front of an existing list.
 
-4.12 | Fundamentals of functional programming |   |  
--- | -- | -- | --
-4.12.1 | Functional programming paradigm |   |  
-4.12.2 | First-class object            Function applicationPartial function applicationComposition of functionsWriting functional programs | 61. Introduction to functional programming paradigm |  
-4.12.3 | Lists in functional programming | 33. Lists and linked lists
+```haskell
+-- Prepending a list using the cons : operator
+demoList = 1 : [2, 3]
+[1, 2, 3]
+```
 
-4.12
+The cons operator `:` can also be used to create a list, from the empty list (`[]`). 
+
+```haskell
+-- Creating a list using the cons : operator
+demoList' = 1 : 2 : 3 : []
+[1, 2, 3]
+```
+
+## The `foldl` function.
+The `foldl` function, short for "fold left," is a higher-order function in Haskell used for reducing a list to a single value by repeatedly applying a function to the elements from the left. The following function takes takes 2 numbers, adds them and returns the result. The function `sumList` takes a list `numList` and uses `foldl` to apply `addNumbers` to `numList`.
+
+> **Why is there a `0` at the end?**<br>
+> 0 is the initial accumulator value. When you fold over a list using foldl, you start with an initial accumulator value that is used in the first application of the folding function.
+> In the case of summing a list, the accumulator represents the running total. By starting with an initial accumulator value of 0, you are adding each element of the list to the running total.
+
+```haskell
+-- Add 2 Numbers
+addNumbers :: Int -> Int
+addNumbers x y = x + y
+
+-- Sum of all of the elements in a list
+sumList :: [a] -> a
+sumList numList = foldl numList addNumbers 0
+```
+
 
 Fundamentals of functional programming
 
-4.12.1
-
 Functional programming paradigm
-
-
-
- 
-
-            
-
-            
-
-            
-
-            
-
-4.12.2
-
-First-class object            
-
-Function application
-
-Partial function application
-
-Composition of functions
-
-Writing functional programs
-
-[61. Introduction to functional programming paradigm](https://teachcomputerscience.com/a-level/regular-languages/functional-programming-paradigm/)
-
-4.12.3
-
+   
 Lists in functional programming
 
-[33. Lists and linked lists](https://teachcomputerscience.com/a-level/data-types-data-structures-and-algorithms/lists-and-linked-lists/)
+# Functional Programming Approaches
