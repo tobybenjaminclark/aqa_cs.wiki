@@ -48,12 +48,18 @@ square x = x * x
 ## What is data mutability?
 Data mutability involves the ability of data structures to be altered after their creation. In Functional Programming, immutability is favored. Consider a list of numbers; instead of modifying the list directly, a new list is created with the desired changes, preserving the original list unchanged.
 
-# Functional Programming Concepts
+# Writing Basic Functional Programs
 
 ## Composition of Functions in [Haskell](https://www.haskell.org/)
 
 ### Function Declaration
-`'Function Name' 'Inputs' = 'Output'`
+A function declaration consists of the function name, its inputs (parameters), and the expression that calculates the output. The general form is:
+
+```haskell
+squareNumber x = x * x
+```
+
+Here, `squareNumber` is the function name, `x` is the input parameter, and the output is calculated by multiplying x with itself (`x * x`)
 
 ### Type Signature
 The Type Signature appears directly above the function declaration..
@@ -63,9 +69,7 @@ The Type Signature appears directly above the function declaration..
 'Function Name' 'Inputs' = 'Output'
 ```
 
-```haskell
-squareNumber x = x * x
-```
+# Functional Programming Concepts
 
 ## Function Application
 Function application is the process of applying a function to its arguments to obtain a result. In functional programming languages, including Haskell, function application is denoted by simply juxtaposing the function and its arguments without using parentheses or commas.
