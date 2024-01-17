@@ -11,16 +11,19 @@ In the context of **Functional Programming**, functions are akin to these mathem
 ## What is Internal State?
 Internal state refers to the data held within a program during its execution. In Functional Programming, limiting or eliminating internal state is encouraged to enhance clarity and predictability. In essence **a function output should solely be determined by it's inputs** for that function to be `pure` i.e. given the same set of input parameters, a pure function will always produce the same output.
 
-The following code is an example of 
+The following [Python](https://www.python.org/downloads/) code is an example of an impure function - this is because the output is partially derived from `account_balance`, which is a global variable that is **not passed as a function input**.
+
 ```python3
 account_balance: int = 1000
 
-# Unpure (as has reference to global variable account_balance)
+# Impure (as has reference to global variable account_balance)
 def deduct_amount(amount: int) -> int:
     global account_balance
     account_balance = account_balance - amount
     return account_balance
 ```
+
+In contrast, this [Python](https://www.python.org/downloads/) code is an example of the `pure` version of this function - meaning the output is directly reliant on inputs. To achieve this the `account_balance` variable is passed as a parameter, rather than accessed through a global variable.
 
 ```python3
 # Pure (output solely determined on input)
