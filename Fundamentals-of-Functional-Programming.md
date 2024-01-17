@@ -50,7 +50,7 @@ Data mutability involves the ability of data structures to be altered after thei
 
 # Functional Programming Concepts
 
-## Composition of Functions
+## Composition of Functions in [Haskell](https://www.haskell.org/)
 
 ### Function Declaration
 `'Function Name' 'Inputs' = 'Output'`
