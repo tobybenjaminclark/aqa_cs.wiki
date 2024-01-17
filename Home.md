@@ -1,1 +1,1 @@
-Welcome to the aqa_cs wiki!
+I wrote this to promote the learning of computer science.
