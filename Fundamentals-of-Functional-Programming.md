@@ -37,6 +37,40 @@ Data mutability involves the ability of data structures to be altered after thei
 
 # Why is Functional programming Used
 
+## Concept of Functions as First-class Objects
+In the Functional Programming Paradigm, functions are considered `first-class objects`. This means that in addition to being able to calculate output from a set of inputs - they can also be:
+
+* Assigned to Variables
+* Passed as Arguments
+* Returned from Functions
+
+```haskell
+-- Declaring a function to double a number
+doubleNumber :: Int -> Int
+doubleNumber = (+ 2)
+
+-- Declaring a function to apply a function
+applyFunction :: (Int -> Int) -> Int -> Int
+applyFunction f x = f x
+```
+
+```
+applyFunction doubleNumber 5
+10
+```
+
+## Function Application
+
+## Partial Function Application
+
+## Composition of Functions
+
+## Writing Functional Programs
+
+## Lists in Functional Programming
+
+## Lists & Linked Lists
+
 4.12 | Fundamentals of functional programming |   |  
 -- | -- | -- | --
 4.12.1 | Functional programming paradigm |   |  
