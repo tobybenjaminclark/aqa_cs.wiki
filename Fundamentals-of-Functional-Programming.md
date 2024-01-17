@@ -6,7 +6,7 @@ A mathematical function is a relation between a set of inputs and corresponding 
 
 When evaluating a function to determine it's output, you substitute `x` for the passed parameter i.e. `f(1) = 1 * 2` returns `1`. For evaluating a function with multiple parameters, substitute the relevant identifier for the relevant parameter i.e. for `f'(1, 2) = 1 * 2`, `x` has been substituted for the first parameter `1`, and `y` has been substituted for the second parameter `2`.
 
-In the context of **Functional Programming**, functions are akin to these mathematical functions. These functions can be seen as `pure` as the result is solely determined by the inputs, rather than an internal or external state.
+> In the context of **Functional Programming**, functions are akin to these mathematical functions. These functions can be seen as `pure` as > > the result is solely determined by the inputs, rather than an internal or external state.
 
 ## What is Internal State?
 Internal state refers to the data held within a program during its execution. In Functional Programming, limiting or eliminating internal state is encouraged to enhance clarity and predictability. In essence **a function output should solely be determined by it's inputs** for that function to be `pure` i.e. given the same set of input parameters, a pure function will always produce the same output.
@@ -35,21 +35,27 @@ def deduct_amount(account_balance: int, amount: int) -> int:
 ## What is data mutability?
 Data mutability involves the ability of data structures to be altered after their creation. In Functional Programming, immutability is favored. Consider a list of numbers; instead of modifying the list directly, a new list is created with the desired changes, preserving the original list unchanged.
 
-# Why is Functional programming Used
+# Functional Programming Concepts
 
 ## Concept of Functions as First-class Objects
-In the Functional Programming Paradigm, functions are considered `first-class objects`. This means that in addition to being able to calculate output from a set of inputs - they can also be:
-
+In the Functional Programming Paradigm, functions are considered **first-class objects**. This means that in addition to being able to calculate output from a set of inputs. In addition to this, they can also be:
 * Assigned to Variables
 * Passed as Arguments
 * Returned from Functions
 
+For example, if we can declare a function `doubleNumber` that takes an argument `x`, which is an `Int` and returns `x * 2`, which is also an `Int`. Calling `doubleNumber 5` would return `10`, as `x` is substituted for the input of `5` and then multiplied by the constant `2`.
+
 ```haskell
 -- Declaring a function to double a number
 doubleNumber :: Int -> Int
-doubleNumber = (+ 2)
+doubleNumber x = x * 2
+```
+To demonstrate the idea of functions as first-class objects, we can declare another function `applyFunction`. This function takes two inputs:
+* `f` which is a function that takes an `Int` as input, and outputs an `Int`.
+* `x` which is an Int
 
--- Declaring a function to apply a function
+```haskell
+-- Declaring a function to apply a function `f` to an argument `x`
 applyFunction :: (Int -> Int) -> Int -> Int
 applyFunction f x = f x
 ```
@@ -57,6 +63,15 @@ applyFunction f x = f x
 ```
 applyFunction doubleNumber 5
 10
+```
+
+When we call `applyFunction` with `doubleNumber` as `f` and `5` as `x`. This gets evaluated as follows
+
+```haskell
+applyFunction f x                  -- At a base, applyFunction takes `f` and `x` as parameters.
+applyFunction doubleNumber 5       -- These get substituted for `doubleNumber` and `5` respectively.
+applyFunction 5 * 2                -- `doubleNumber 5` gets evaluated to `5 * 2`
+applyFunction 10                   -- This then gets evaluated down to 10, which is returned.
 ```
 
 ## Function Application
