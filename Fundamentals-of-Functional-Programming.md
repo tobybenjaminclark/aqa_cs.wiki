@@ -72,7 +72,7 @@ map doubleNumber [1, 2, 3]
 [2, 4, 6]
 ```
 
-> In [Python](https://www.python.org/downloads/), functions are also considered **first class objects**. The idea of passing functions as arguments in Python can be explained more in the Introduction to Python section.
+> In [Python](https://www.python.org/downloads/), functions are also considered **first class objects**. The idea of passing functions as arguments in Python can be explained more in the Introduction to Python section. In extension to this, Python also promotes the functional style, by supporting the `map`, `foldl` and `reduce` functions.
 
 ## Function Application
 
