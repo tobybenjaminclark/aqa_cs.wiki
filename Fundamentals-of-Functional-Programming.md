@@ -43,7 +43,7 @@ In the Functional Programming Paradigm, functions are considered **first-class o
 * Passed as Arguments
 * Returned from Functions
 
-From this concept, a higher order function is a function that takes one or more functions as arguments, or returns a function as its result.
+From this concept, a **higher order function is a function that takes one or more functions as arguments, or returns a function as its result**.
 
 For example, if we can declare a function `doubleNumber` that takes an argument `x`, which is an `Int` and returns `x * 2`, which is also an `Int`. Calling `doubleNumber 5` would return `10`, as `x` is substituted for the input of `5` and then multiplied by the constant `2`.
 
@@ -71,6 +71,8 @@ This is useful in making code less repetitive and more modular - attributes that
 map doubleNumber [1, 2, 3]
 [2, 4, 6]
 ```
+
+> In [Python](https://www.python.org/downloads/), functions are also considered **first class objects**. The idea of passing functions as arguments in Python can be explained more in the Introduction to Python section.
 
 ## Function Application
 
