@@ -67,6 +67,21 @@ The Type Signature appears directly above the function declaration..
 squareNumber x = x * x
 ```
 
+## Function Application
+
+## Partial Function Application
+Partial function application is a concept in functional programming where you create a new function by fixing a certain number of arguments of an existing function. In other words, you partially apply a function by providing some of its arguments, resulting in a new function that takes the remaining arguments.
+
+```haskell
+-- Original function
+add :: Int -> Int -> Int
+add x y = x + y
+
+-- Partial application (y is fixed as 5)
+addFive :: Int -> Int
+addFive x = add x 5
+```
+
 ## Writing Functional Programs
 
 ## Concept of Functions as First-class Objects & Higher Order Functions
@@ -105,10 +120,6 @@ map doubleNumber [1, 2, 3]
 ```
 
 > In [Python](https://www.python.org/downloads/), functions are also considered **first class objects**. The idea of passing functions as arguments in Python can be explained more in the Introduction to Python section. In extension to this, Python also promotes the functional style, by supporting the `map`, `foldl` and `reduce` functions.
-
-## Function Application
-
-## Partial Function Application
 
 ## Lists in Functional Programming
 
