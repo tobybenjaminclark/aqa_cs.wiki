@@ -68,6 +68,17 @@ squareNumber x = x * x
 ```
 
 ## Function Application
+Function application is the process of applying a function to its arguments to obtain a result. In functional programming languages, including Haskell, function application is denoted by simply juxtaposing the function and its arguments without using parentheses or commas.
+
+```haskell
+-- Function definition
+add :: Int -> Int -> Int
+add x y = x + y
+
+-- Function application
+result :: Int
+result = add 3 5
+```
 
 ## Partial Function Application
 Partial function application is a concept in functional programming where you create a new function by fixing a certain number of arguments of an existing function. In other words, you partially apply a function by providing some of its arguments, resulting in a new function that takes the remaining arguments.
