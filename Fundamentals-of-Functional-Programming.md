@@ -156,7 +156,7 @@ demoList' = 1 : 2 : 3 : []
 [1, 2, 3]
 ```
 
-## The `foldl` function.
+## The `Foldl`/`Reduce` function.
 The `foldl` function, short for "fold left," is a higher-order function in Haskell used for reducing a list to a single value by repeatedly applying a function to the elements from the left. The following function takes takes 2 numbers, adds them and returns the result. The function `sumList` takes a list `numList` and uses `foldl` to apply `addNumbers` to `numList`.
 
 > **Why is there a `0` at the end?**<br>
@@ -173,11 +173,19 @@ sumList :: [a] -> a
 sumList numList = foldl numList addNumbers 0
 ```
 
+## The `Map` Function
+The `map` function is a higher-order function in Haskell that applies a given function to each element of a list, producing a new list of the results. The following function, `doubleNumber` takes a number, `x`, and returns `x * 2`. 
 
-Fundamentals of functional programming
+```haskell
+-- Multiply a number by 2
+doubleNumber :: Int -> Int
+doubleNumber x = x * 2
+```
 
-Functional programming paradigm
-   
-Lists in functional programming
+From this, we can declare another function to double a list of numbers, `doubleList` that takes 1 input `numList` (the list of numbers to double) and returns a new list. The `doubleList` function uses the inbuilt higher order function `map` to apply `doubleNumber` to each element in the input list numList
 
-# Functional Programming Approaches
+```haskell
+-- Apply multiplyByTwo to all elements in a list
+doubleList :: [Int] -> [Int]
+doubleList numList = map doubleNumber numList
+```
