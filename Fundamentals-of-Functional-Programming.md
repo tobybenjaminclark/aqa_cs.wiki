@@ -1,7 +1,7 @@
 # What is Functional Programming
 Functional Programming is a programming style that sees computation as the evaluation of mathematical functions, steering clear of changing internal states and mutable data. It's gaining popularity and is widely used in industries like banking, data analysis, finance, and more. [Haskell](https://www.haskell.org/) is the most notable example of a Functional Language, however other notable examples include [oCaml](https://ocaml.org/), and the practical [Erlang](https://www.erlang.org/).
 
-> In addition to this, the main language used in this guide, Python](https://www.python.org/downloads/), also supports a functional style, with snippets being provided in-case you want to apply functional style programming in your project.
+> In addition to this, the main language used in this guide, [Python](https://www.python.org/downloads/), also supports a functional style, with snippets being provided in-case you want to apply functional style programming in your project.
 
 ## What is a Mathematical Function?
 A mathematical function is a relation between a set of inputs and corresponding outputs, where each input produces a specific output. One example of this could be `f(x) = x * 2` where `f` is the function identifier, `x` is a parameter, and `x * 2` is the calculated result. Mathematical functions can also take more than one argument, i.e. `f'(x, y) = x * y` where `f'` is the identifier, `x` & `y` are parameteres, and `x * y` is the calculated result.
