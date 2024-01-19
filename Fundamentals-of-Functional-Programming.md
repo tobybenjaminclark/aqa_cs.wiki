@@ -6,7 +6,7 @@ Functional Programming is a programming style that sees computation as the evalu
 ## What is a Mathematical Function?
 A mathematical function is a relation between a set of inputs and corresponding outputs, where each input produces a specific output. One example of this could be `f(x) = x * 2` where `f` is the function identifier, `x` is a parameter, and `x * 2` is the calculated result. Mathematical functions can also take more than one argument, i.e. `f'(x, y) = x * y` where `f'` is the identifier, `x` & `y` are parameteres, and `x * y` is the calculated result.
 
-When evaluating a function to determine it's output, you substitute `x` for the passed parameter i.e. `f(1) = 1 * 2` returns `1`. For evaluating a function with multiple parameters, substitute the relevant identifier for the relevant parameter i.e. for `f'(1, 2) = 1 * 2`, `x` has been substituted for the first parameter `1`, and `y` has been substituted for the second parameter `2`.
+When evaluating a function to determine it's output, you substitute `x` for the passed parameter i.e. `f(1) = 1 * 2` returns `2`. For evaluating a function with multiple parameters, substitute the relevant identifier for the relevant parameter i.e. for `f'(1, 2) = 1 * 2`, `x` has been substituted for the first parameter `1`, and `y` has been substituted for the second parameter `2`.
 
 > In the context of **Functional Programming**, functions are akin to these mathematical functions. These functions can be seen as `pure` as > > the result is solely determined by the inputs, rather than an internal or external state.
 
