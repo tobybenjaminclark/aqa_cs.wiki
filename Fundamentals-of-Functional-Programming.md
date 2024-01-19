@@ -189,3 +189,10 @@ From this, we can declare another function to double a list of numbers, `doubleL
 doubleList :: [Int] -> [Int]
 doubleList numList = map doubleNumber numList
 ```
+
+> It also should be noted that [Python](https://www.python.org/downloads/) features a `map` function that you can use in your code. The higher order function in Python, can be used similarly to that in Haskell. The following code uses the `map` function to convert a list of strings, into a another list, where each element is the length of the corresponding string, by passing in `len` as the function i.e.
+>```python
+># Get length of strings using `map` function
+>lengths = map(len, ('apple', 'banana', 'cherry'))
+>```
+
