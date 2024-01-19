@@ -1,3 +1,6 @@
+# Object Oriented Python
+In [Python](https://www.python.org/downloads/), the object-oriented paradigm is supported. This means you can write a program using objects, which contain attributes and methods.
+
 # Lambda Functions
 In [Python](https://www.python.org/downloads/), the `lambda` keyword can be used to define an anonymous function. An anonymous function works similarly to a normal function, defined using the `def` keyword - however, `lambda`/anonymous functions do not have to be saved under a name. This allows for in-line definitions, for use in functional style programming with Python. 
 
