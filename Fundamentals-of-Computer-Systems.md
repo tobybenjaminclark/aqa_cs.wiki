@@ -43,9 +43,17 @@ Classification of programming languages
 
 4.6.3
 
-Types of program translator
+# Program Translation
+A translator or programming language processor is a computer program that converts the programming instructions written in human convenient form into machine language codes that the computers understand and process. There are 3 main types: `compiler`, `interpreter` and `assembler`.
 
-Types of program translator
+## Compiler
+A compiler is a special program that translates a programming language's source code into machine code, bytecode or another programming language.
+
+## Interpreter
+In computer science, an interpreter is a computer program that directly executes instructions written in a programming or scripting language, without requiring them previously to have been compiled into a machine language program.\
+
+## Assembler
+Assembly code is converted into executable machine code by a utility program referred to as an assembler.
 
 [09. Translators](https://teachcomputerscience.com/a-level/software/translators/)
 
